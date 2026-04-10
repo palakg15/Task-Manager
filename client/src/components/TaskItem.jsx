@@ -6,10 +6,10 @@ function TaskItem({ task, onToggle, onDelete }) {
         checked={task.completed}
         onChange={() => onToggle(task.id, !task.completed)}
       />
-      <span style={{ textDecoration: task.completed ? 'line-through' : 'none' }}>
+      <span className={task.completed ? 'done' : ''}>
         {task.title}
       </span>
-      <button onClick={() => onDelete(task.id)}>Delete</button>
+      <button onClick={() => onDelete(task.id)}>delete</button>
     </li>
   )
 }

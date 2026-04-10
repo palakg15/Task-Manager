@@ -7,6 +7,7 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [filter, setFilter] = useState('all')
 
   useEffect(() => {
     fetchTasks()
@@ -35,17 +36,28 @@ function App() {
     setTasks(prev => prev.filter(t => t.id !== id))
   }
 
-  if (loading) return <p>loading...</p>
-  if (error) return <p>{error}</p>
+  const filteredTasks = tasks.filter(t => {
+    if (filter === 'completed') return t.completed
+    if (filter === 'incomplete') return !t.completed
+    return true
+  })
+
+  if (loading) return <p className="empty">loading...</p>
+  if (error) return <p className="empty">{error}</p>
 
   return (
-    <div>
-      <h1>Task Manager</h1>
+    <div className="container">
+      <div className="header">
+        <h1>taskr</h1>
+        <p className="subtitle"> Let's make our TO-DO List!!!</p>
+      </div>
       <TaskForm onAdd={handleAdd} />
       <TaskList
-        tasks={tasks}
+        tasks={filteredTasks}
         onToggle={handleToggle}
         onDelete={handleDelete}
+        filter={filter}
+        setFilter={setFilter}
       />
     </div>
   )
