@@ -33,7 +33,7 @@ app.post('/tasks', (req, res) => {
   res.status(201).json(task)
 })
 
-// update a task (mark complete or edit title)
+// update a task 
 app.patch('/tasks/:id', (req, res) => {
   const task = tasks.find(t => t.id === req.params.id)
 
